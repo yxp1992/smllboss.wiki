@@ -17,6 +17,7 @@
 https://www.jianshu.com/p/bc8d48842eea
 
 介绍一下登陆过程：
+
 1、拿到传入JSON，解析用户名密码 - JWTLoginFilter 类 attemptAuthentication 方法
 
 2、自定义身份认证验证组件，进行身份认证 - CustomAuthenticationProvider 类 authenticate 方法
