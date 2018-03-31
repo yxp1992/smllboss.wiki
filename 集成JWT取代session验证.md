@@ -16,3 +16,27 @@
 ### 相关JWT链接：
 https://www.jianshu.com/p/bc8d48842eea
 
+介绍一下登陆过程：
+1、拿到传入JSON，解析用户名密码 - JWTLoginFilter 类 attemptAuthentication 方法
+
+2、自定义身份认证验证组件，进行身份认证 - CustomAuthenticationProvider 类 authenticate 方法
+
+3、验证成功 - JWTLoginFilter 类 successfulAuthentication 方法
+
+4、生成JWT - TokenAuthenticationService 类 addAuthentication方法
+
+生成JWT后跳转main页面，保存JWT到cookie，方便之后每次ajax请求都携带此token即JWT
+
+访问资源时，具体过程：
+
+1、接到请求进行拦截 - JWTAuthenticationFilter 中的方法
+
+2、验证JWT - TokenAuthenticationService 类 getAuthentication 方法
+
+3、访问Controller
+
+代码已上传
+
+todo：
+1、保存jwt入redis而不是mysql
+2、antd系统管理页面分离
